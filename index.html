@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Product Manager Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080B14;--bg2:#0F1220;--bg3:#161929;--bg4:#1E2235;
+  --border:#252840;--border2:#323660;
+  --indigo:#6366F1;--indigo2:#818CF8;--indigo3:rgba(99,102,241,.12);
+  --cyan:#22D3EE;--cyan2:rgba(34,211,238,.12);
+  --green:#10B981;--green2:rgba(16,185,129,.12);
+  --amber:#F59E0B;--amber2:rgba(245,158,11,.12);
+  --red:#EF4444;--red2:rgba(239,68,68,.1);
+  --txt:#F1F5F9;--txt2:#94A3B8;--txt3:#475569;
+  --mono:'DM Mono',monospace;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;min-height:100vh}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:72px 24px 56px;max-width:760px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--indigo3);
+  border:1px solid rgba(99,102,241,.3);border-radius:999px;padding:6px 16px;
+  font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--indigo2);margin-bottom:24px}
+.hero-title{font-size:clamp(32px,6vw,56px);font-weight:700;line-height:1.15;
+  letter-spacing:-1.5px;margin-bottom:20px}
+.hero-title span{background:linear-gradient(135deg,var(--indigo2),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:17px;color:var(--txt2);line-height:1.65;max-width:560px;margin:0 auto 36px}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:28px;font-weight:700;color:var(--indigo2);letter-spacing:-1px}
+.hero-stat-lbl{font-size:12px;color:var(--txt3);margin-top:2px;font-weight:500}
+
+/* ── PHASE NAV ── */
+.phase-nav{position:sticky;top:0;z-index:50;background:rgba(8,11,20,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  overflow-x:auto;white-space:nowrap}
+.phase-nav::-webkit-scrollbar{display:none}
+.phase-nav-inner{display:flex;padding:0 20px;max-width:1100px;margin:0 auto}
+.phase-tab{border:none;background:transparent;padding:14px 18px;font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:600;color:var(--txt3);cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.phase-tab:hover{color:var(--txt2)}
+.phase-tab.active{color:var(--indigo2);border-bottom-color:var(--indigo)}
+
+/* ── MAIN LAYOUT ── */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.phase-section{padding:56px 0 0;scroll-margin-top:52px}
+.phase-header{margin-bottom:40px}
+.phase-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;
+  border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;margin-bottom:14px}
+.phase-title{font-size:clamp(22px,4vw,34px);font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+.phase-desc{font-size:15px;color:var(--txt2);line-height:1.7;max-width:680px}
+.phase-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.meta-pill{background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:5px 12px;font-size:12px;color:var(--txt3);font-weight:500}
+
+/* ── MODULE CARD ── */
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:48px}
+.module-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;
+  overflow:hidden;transition:border-color .2s,transform .15s}
+.module-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.module-card-header{padding:20px 22px 16px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.module-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.module-title{font-size:16px;font-weight:700;color:var(--txt);line-height:1.3}
+.module-sub{font-size:12.5px;color:var(--txt3);margin-top:3px}
+.module-body{padding:18px 22px 20px}
+.module-body.collapsed{display:none}
+
+/* ── CONCEPT BOX ── */
+.concept{margin-bottom:16px}
+.concept-label{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--txt3);margin-bottom:8px}
+.concept-text{font-size:13.5px;color:var(--txt2);line-height:1.65}
+.concept-text strong{color:var(--txt);font-weight:600}
+
+/* ── EXAMPLE BOX ── */
+.example{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0}
+.example-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.example-label::before{content:'→';font-size:12px}
+.example-text{font-size:13px;color:var(--txt2);line-height:1.6}
+.example-text code{font-family:var(--mono);background:var(--bg4);border-radius:5px;
+  padding:1px 6px;font-size:12px;color:var(--cyan)}
+
+/* ── INFOGRAPHIC ── */
+.infographic{margin:16px 0;background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;overflow-x:auto}
+.infographic svg{display:block}
+
+/* ── Q&A ── */
+.qa{margin-top:16px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.qa-q{padding:13px 16px;background:var(--bg3);font-size:13px;font-weight:600;
+  color:var(--txt);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qa-q:hover{background:var(--bg4)}
+.qa-toggle{font-size:16px;color:var(--txt3);transition:transform .2s;flex-shrink:0}
+.qa-a{display:none;padding:14px 16px;font-size:13px;color:var(--txt2);line-height:1.65;
+  border-top:1px solid var(--border);background:var(--bg2)}
+.qa-a.open{display:block}
+.qa-a strong{color:var(--txt);font-weight:600}
+.qa-a .answer-tag{display:inline-block;background:var(--green2);border:1px solid rgba(16,185,129,.25);
+  color:var(--green);border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:700;margin-bottom:8px}
+
+/* ── DIVIDER ── */
+.phase-divider{border:none;border-top:1px solid var(--border);margin:48px 0 0}
+
+/* ── FULL-WIDTH INFOGRAPHIC BLOCKS ── */
+.info-wide{background:var(--bg2);border:1px solid var(--border);border-radius:18px;
+  padding:28px 32px;margin-bottom:32px;overflow-x:auto}
+.info-wide-title{font-size:15px;font-weight:700;color:var(--txt);margin-bottom:20px;
+  display:flex;align-items:center;gap:8px}
+.info-wide-title::before{content:'';display:inline-block;width:4px;height:16px;
+  background:var(--indigo);border-radius:2px}
+
+/* ── SKILL BARS ── */
+.skill-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.skill-name{font-size:12.5px;color:var(--txt2);min-width:140px;font-weight:500}
+.skill-track{flex:1;height:6px;background:var(--bg4);border-radius:6px;overflow:hidden}
+.skill-fill{height:100%;border-radius:6px;transition:width 1.5s ease}
+.skill-pct{font-size:11.5px;color:var(--txt3);min-width:34px;text-align:right;font-family:var(--mono)}
+
+/* ── TAGS ── */
+.tag{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;margin:2px}
+.tag-indigo{background:var(--indigo3);color:var(--indigo2);border:1px solid rgba(99,102,241,.2)}
+.tag-cyan{background:var(--cyan2);color:var(--cyan);border:1px solid rgba(34,211,238,.2)}
+.tag-green{background:var(--green2);color:var(--green);border:1px solid rgba(16,185,129,.2)}
+.tag-amber{background:var(--amber2);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+.tag-red{background:var(--red2);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+
+/* ── COMPARISON TABLE ── */
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp-table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;
+  letter-spacing:.6px;text-transform:uppercase;color:var(--txt3);background:var(--bg3);
+  border-bottom:1px solid var(--border)}
+.cmp-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--txt2);vertical-align:top;line-height:1.5}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table td:first-child{color:var(--txt);font-weight:600}
+
+/* ── FRAMEWORK STEPS ── */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
+.step-content{}
+.step-title{font-size:13.5px;font-weight:700;color:var(--txt);margin-bottom:3px}
+.step-text{font-size:12.5px;color:var(--txt3);line-height:1.55}
+
+/* ── CALLOUT ── */
+.callout{border-left:3px solid var(--indigo);padding:14px 16px;background:var(--indigo3);
+  border-radius:0 10px 10px 0;margin:14px 0;font-size:13px;color:var(--txt2);line-height:1.6}
+.callout strong{color:var(--indigo2)}
+.callout.green{border-left-color:var(--green);background:var(--green2)}
+.callout.green strong{color:var(--green)}
+.callout.amber{border-left-color:var(--amber);background:var(--amber2)}
+.callout.amber strong{color:var(--amber)}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:60px 24px 40px;color:var(--txt3);font-size:13px}
+.footer strong{color:var(--indigo2)}
+
+@media(max-width:600px){
+  .module-grid{grid-template-columns:1fr}
+  .hero{padding:48px 20px 36px}
+  .phase-section{padding:40px 0 0}
+  .info-wide{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Complete AI PM Roadmap
+  </div>
+  <h1 class="hero-title">Become an <span>AI Product Manager</span> in 6 months</h1>
+  <p class="hero-sub">Every concept, framework, example, and interview answer you need — structured for daily 1-hour learning sessions. Built for product thinkers who want to lead AI products.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-lbl">Learning phases</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">30+</div><div class="hero-stat-lbl">Core concepts</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-lbl">Real examples</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">40+</div><div class="hero-stat-lbl">Interview Q&As</div></div>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="phase-nav" id="phase-nav">
+  <div class="phase-nav-inner">
+    <button class="phase-tab active" onclick="scrollToPhase('p1')">1 · AI Foundations</button>
+    <button class="phase-tab" onclick="scrollToPhase('p2')">2 · PM Core Skills</button>
+    <button class="phase-tab" onclick="scrollToPhase('p3')">3 · AI Product Design</button>
+    <button class="phase-tab" onclick="scrollToPhase('p4')">4 · Metrics & Data</button>
+    <button class="phase-tab" onclick="scrollToPhase('p5')">5 · Strategy & Roadmap</button>
+    <button class="phase-tab" onclick="scrollToPhase('p6')">6 · Interview Mastery</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ════════════════════════════════════════════════════
+     PHASE 1 · AI FOUNDATIONS
+════════════════════════════════════════════════════ -->
+<section class="phase-section" id="p1">
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--indigo3);color:var(--indigo2);border:1px solid rgba(99,102,241,.25)">Phase 1 · Weeks 1–4</div>
+    <h2 class="phase-title">AI Foundations</h2>
+    <p class="phase-desc">You don't need to code. But you need to think like someone who could. This phase gives you the mental model for how AI actually works — so you can make smart product decisions, write better specs, and hold your own with engineers.</p>
+    <div class="phase-meta">
+      <span class="meta-pill">🎯 Goal: Speak AI fluently</span>
+      <span class="meta-pill">⏱ 1 hr/day × 4 weeks</span>
+      <span class="meta-pill">📚 20 hours total</span>
+    </div>
+  </div>
+
+  <!-- FULL-WIDTH: AI LANDSCAPE MAP -->
+  <div class="info-wide">
+    <div class="info-wide-title">The AI product landscape — what you're managing</div>
+    <svg viewBox="0 0 900 260" style="width:100%;min-width:600px;height:auto" font-family="'DM Sans',sans-serif">
+      <!-- Background -->
+      <rect width="900" height="260" rx="12" fill="#0F1220"/>
+      <!-- Categories -->
+      <!-- Language Models -->
+      <rect x="20" y="20" width="160" height="220" rx="10" fill="rgba(99,102,241,.08)" stroke="rgba(99,102,241,.3)" stroke-width="1"/>
+      <text x="100" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#818CF8" letter-spacing=".5">LANGUAGE MODELS</text>
+      <rect x="34" y="54" width="132" height="28" rx="7" fill="rgba(99,102,241,.2)"/>
+      <text x="100" y="73" text-anchor="middle" font-size="12" fill="#F1F5F9" font-weight="500">GPT-4 / Claude</text>
+      <rect x="34" y="88" width="132" height="28" rx="7" fill="rgba(99,102,241,.15)"/>
+      <text x="100" y="107" text-anchor="middle" font-size="12" fill="#94A3B8">Gemini</text>
+      <rect x="34" y="122" width="132" height="28" rx="7" fill="rgba(99,102,241,.15)"/>
+      <text x="100" y="141" text-anchor="middle" font-size="12" fill="#94A3B8">Llama 3.3</text>
+      <rect x="34" y="156" width="132" height="28" rx="7" fill="rgba(99,102,241,.15)"/>
+      <text x="100" y="175" text-anchor="middle" font-size="12" fill="#94A3B8">Mistral</text>
+      <text x="100" y="216" text-anchor="middle" font-size="10.5" fill="#475569">Text · Code · Reasoning</text>
+      <!-- Vision/Multi -->
+      <rect x="196" y="20" width="160" height="220" rx="10" fill="rgba(34,211,238,.06)" stroke="rgba(34,211,238,.25)" stroke-width="1"/>
+      <text x="276" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#22D3EE" letter-spacing=".5">VISION & MULTI</text>
+      <rect x="210" y="54" width="132" height="28" rx="7" fill="rgba(34,211,238,.15)"/>
+      <text x="276" y="73" text-anchor="middle" font-size="12" fill="#F1F5F9" font-weight="500">GPT-4o Vision</text>
+      <rect x="210" y="88" width="132" height="28" rx="7" fill="rgba(34,211,238,.1)"/>
+      <text x="276" y="107" text-anchor="middle" font-size="12" fill="#94A3B8">Gemini 1.5</text>
+      <rect x="210" y="122" width="132" height="28" rx="7" fill="rgba(34,211,238,.1)"/>
+      <text x="276" y="141" text-anchor="middle" font-size="12" fill="#94A3B8">Claude 3.5 Sonnet</text>
+      <text x="276" y="216" text-anchor="middle" font-size="10.5" fill="#475569">Image · Video · Audio</text>
+      <!-- Gen AI -->
+      <rect x="372" y="20" width="160" height="220" rx="10" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.25)" stroke-width="1"/>
+      <text x="452" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#10B981" letter-spacing=".5">GENERATIVE AI</text>
+      <rect x="386" y="54" width="132" height="28" rx="7" fill="rgba(16,185,129,.15)"/>
+      <text x="452" y="73" text-anchor="middle" font-size="12" fill="#F1F5F9" font-weight="500">Midjourney / DALL·E</text>
+      <rect x="386" y="88" width="132" height="28" rx="7" fill="rgba(16,185,129,.1)"/>
+      <text x="452" y="107" text-anchor="middle" font-size="12" fill="#94A3B8">Sora (video)</text>
+      <rect x="386" y="122" width="132" height="28" rx="7" fill="rgba(16,185,129,.1)"/>
+      <text x="452" y="141" text-anchor="middle" font-size="12" fill="#94A3B8">Suno / Udio</text>
+      <text x="452" y="216" text-anchor="middle" font-size="10.5" fill="#475569">Images · Video · Music</text>
+      <!-- Agents -->
+      <rect x="548" y="20" width="160" height="220" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.25)" stroke-width="1"/>
+      <text x="628" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#F59E0B" letter-spacing=".5">AI AGENTS</text>
+      <rect x="562" y="54" width="132" height="28" rx="7" fill="rgba(245,158,11,.2)"/>
+      <text x="628" y="73" text-anchor="middle" font-size="12" fill="#F1F5F9" font-weight="500">AutoGPT / Devin</text>
+      <rect x="562" y="88" width="132" height="28" rx="7" fill="rgba(245,158,11,.1)"/>
+      <text x="628" y="107" text-anchor="middle" font-size="12" fill="#94A3B8">LangChain Agents</text>
+      <rect x="562" y="122" width="132" height="28" rx="7" fill="rgba(245,158,11,.1)"/>
+      <text x="628" y="141" text-anchor="middle" font-size="12" fill="#94A3B8">CrewAI</text>
+      <text x="628" y="216" text-anchor="middle" font-size="10.5" fill="#475569">Plan · Act · Loop</text>
+      <!-- ML -->
+      <rect x="724" y="20" width="155" height="220" rx="10" fill="rgba(239,68,68,.06)" stroke="rgba(239,68,68,.2)" stroke-width="1"/>
+      <text x="801" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#EF4444" letter-spacing=".5">ML SYSTEMS</text>
+      <rect x="738" y="54" width="127" height="28" rx="7" fill="rgba(239,68,68,.15)"/>
+      <text x="801" y="73" text-anchor="middle" font-size="12" fill="#F1F5F9" font-weight="500">Recommendation</text>
+      <rect x="738" y="88" width="127" height="28" rx="7" fill="rgba(239,68,68,.1)"/>
+      <text x="801" y="107" text-anchor="middle" font-size="12" fill="#94A3B8">Fraud Detection</text>
+      <rect x="738" y="122" width="127" height="28" rx="7" fill="rgba(239,68,68,.1)"/>
+      <text x="801" y="141" text-anchor="middle" font-size="12" fill="#94A3B8">Ranking / Scoring</text>
+      <text x="801" y="216" text-anchor="middle" font-size="10.5" fill="#475569">Classify · Predict · Rank</text>
+    </svg>
+  </div>
+
+  <div class="module-grid">
+    <!-- MODULE: How LLMs Work -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--indigo3)">🧠</div>
+        <div>
+          <div class="module-title">How LLMs actually work</div>
+          <div class="module-sub">Tokens, context windows, temperature, hallucination</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">The concept</div>
+          <div class="concept-text">
+            Large Language Models predict the next token (word/chunk) based on everything before it. They don't "know" things — they pattern-match. A <strong>token</strong> is roughly 0.75 words. <strong>Context window</strong> is how much text the model can "see" at once. <strong>Temperature</strong> controls randomness — 0 = deterministic, 1 = creative.
+          </div>
+        </div>
+        <div class="example">
+          <div class="example-label">Real product example</div>
+          <div class="example-text">Notion AI has a context window limit. If your document is 40,000 words and the model's window is 32K tokens, it literally can't see the beginning when answering questions about the end. <strong>This is a product decision</strong> — do you chunk the doc, summarise it, or buy a model with a larger window?</div>
+        </div>
+        <!-- INFOGRAPHIC: Token/Context visual -->
+        <div class="infographic">
+          <svg viewBox="0 0 420 120" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="120" rx="8" fill="#161929"/>
+            <text x="16" y="26" font-size="11" font-weight="700" fill="#6366F1" letter-spacing=".5">CONTEXT WINDOW (GPT-4: 128K tokens)</text>
+            <!-- bar -->
+            <rect x="16" y="36" width="388" height="22" rx="5" fill="#1E2235"/>
+            <rect x="16" y="36" width="250" height="22" rx="5" fill="rgba(99,102,241,.35)"/>
+            <text x="141" y="52" text-anchor="middle" font-size="11" fill="#818CF8" font-weight="600">Your document</text>
+            <rect x="266" y="36" width="80" height="22" rx="5" fill="rgba(34,211,238,.3)"/>
+            <text x="306" y="52" text-anchor="middle" font-size="11" fill="#22D3EE" font-weight="600">Prompt</text>
+            <rect x="346" y="36" width="58" height="22" rx="5" fill="rgba(16,185,129,.3)"/>
+            <text x="375" y="52" text-anchor="middle" font-size="11" fill="#10B981" font-weight="600">Output</text>
+            <!-- labels -->
+            <text x="16" y="78" font-size="11" font-weight="700" fill="#475569" letter-spacing=".4">TEMPERATURE SCALE</text>
+            <text x="16" y="98" font-size="11" fill="#EF4444" font-weight="600">0 — Precise</text>
+            <text x="140" y="98" font-size="11" fill="#F59E0B" font-weight="600">0.5 — Balanced</text>
+            <text x="280" y="98" font-size="11" fill="#10B981" font-weight="600">1.0 — Creative</text>
+            <line x1="16" y1="104" x2="404" y2="104" stroke="#252840" stroke-width="1"/>
+            <line x1="16" y1="104" x2="100" y2="104" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+            <line x1="100" y1="104" x2="250" y2="104" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="250" y1="104" x2="404" y2="104" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: A user says your AI writes differently each time. How do you fix it?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            <strong>First, diagnose before fixing.</strong> "Different each time" could be temperature too high, or inconsistent system prompts. I'd start by checking if temperature is above 0.3 for factual tasks — lower it to 0.1 or 0. Then review the system prompt: is it specific enough? Vague instructions produce variable output. If inconsistency persists, I'd add few-shot examples to the prompt — show the model 3 examples of the exact format and tone we want. Finally, I'd track output variance as a metric before and after changes to confirm the fix actually worked.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: AI vs ML vs GenAI -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--cyan2)">📊</div>
+        <div>
+          <div class="module-title">AI vs ML vs GenAI vs LLM</div>
+          <div class="module-sub">Know the difference. Use the right term.</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="infographic">
+          <svg viewBox="0 0 420 180" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="180" rx="8" fill="#161929"/>
+            <!-- Nested circles -->
+            <ellipse cx="210" cy="95" rx="195" ry="78" fill="none" stroke="rgba(99,102,241,.3)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="210" y="22" text-anchor="middle" font-size="12" fill="#818CF8" font-weight="600">AI (Artificial Intelligence)</text>
+            <text x="210" y="36" text-anchor="middle" font-size="10" fill="#475569">Any technique that mimics human intelligence</text>
+            <ellipse cx="210" cy="100" rx="150" ry="58" fill="none" stroke="rgba(34,211,238,.3)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="210" y="55" text-anchor="middle" font-size="11" fill="#22D3EE" font-weight="600">Machine Learning</text>
+            <text x="210" y="68" text-anchor="middle" font-size="10" fill="#475569">Systems that learn from data</text>
+            <ellipse cx="210" cy="104" rx="108" ry="40" fill="none" stroke="rgba(16,185,129,.3)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="210" y="82" text-anchor="middle" font-size="11" fill="#10B981" font-weight="600">Deep Learning</text>
+            <text x="210" y="93" text-anchor="middle" font-size="10" fill="#475569">Neural networks with many layers</text>
+            <ellipse cx="210" cy="110" rx="72" ry="26" fill="rgba(99,102,241,.15)" stroke="rgba(99,102,241,.4)" stroke-width="1"/>
+            <text x="210" y="107" text-anchor="middle" font-size="11" fill="#818CF8" font-weight="700">LLMs / GenAI</text>
+            <text x="210" y="120" text-anchor="middle" font-size="10" fill="#94A3B8">Generate text, images, code</text>
+            <!-- PM note -->
+            <rect x="10" y="150" width="400" height="24" rx="6" fill="rgba(245,158,11,.08)" stroke="rgba(245,158,11,.2)" stroke-width="1"/>
+            <text x="210" y="166" text-anchor="middle" font-size="11" fill="#F59E0B" font-weight="600">PM tip: All GenAI is ML, but not all ML is GenAI. Recommendation engines = ML, not GenAI.</text>
+          </svg>
+        </div>
+        <div class="concept">
+          <div class="concept-label">Key distinctions</div>
+          <div class="concept-text">
+            <strong>Traditional ML:</strong> Trained on labelled data to predict/classify (spam filter, fraud detection, churn prediction). You need labelled examples. <br/><br/>
+            <strong>GenAI/LLMs:</strong> Trained on massive unlabelled text to generate new content. Few-shot capable — works with just a few examples in the prompt. <br/><br/>
+            <strong>Why it matters for PM:</strong> Choosing the wrong approach wastes 3–6 months. A recommendation engine is a ranking problem (ML), not a generation problem (GenAI).
+          </div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: When would you use traditional ML vs an LLM?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            I'd use <strong>traditional ML</strong> when: I have structured data, I need a specific prediction (will this user churn? is this transaction fraud?), latency matters (ML models are faster/cheaper), and I can label my training data. I'd use an <strong>LLM</strong> when: I need to handle unstructured text or natural language, the task is open-ended (summarise, explain, generate), the requirements change frequently and retraining is expensive, or I need to ship fast with few examples. Example: Zomato's order delay prediction = ML. Zomato's customer complaint resolution bot = LLM.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Prompting -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--green2)">⌨️</div>
+        <div>
+          <div class="module-title">Prompt engineering for PMs</div>
+          <div class="module-sub">System prompts, few-shot, chain-of-thought</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">The concept</div>
+          <div class="concept-text">
+            As a PM you write <strong>system prompts</strong> — the permanent instructions that shape how your AI feature behaves. You're not coding, you're writing the product's personality and behaviour constraints. Three techniques matter most: <strong>Zero-shot</strong> (just the instruction), <strong>Few-shot</strong> (instruction + 2–3 examples), <strong>Chain-of-thought</strong> (ask the model to reason step by step before answering).
+          </div>
+        </div>
+        <div class="infographic">
+          <svg viewBox="0 0 420 200" style="width:100%;height:auto" font-family="'DM Mono','DM Sans',sans-serif">
+            <rect width="420" height="200" rx="8" fill="#161929"/>
+            <!-- Zero-shot -->
+            <rect x="12" y="12" width="120" height="80" rx="8" fill="#1E2235" stroke="rgba(99,102,241,.3)" stroke-width="1"/>
+            <text x="72" y="30" text-anchor="middle" font-size="10" fill="#818CF8" font-weight="700" letter-spacing=".4">ZERO-SHOT</text>
+            <text x="20" y="48" font-size="9.5" fill="#94A3B8">Classify this review</text>
+            <text x="20" y="62" font-size="9.5" fill="#94A3B8">as positive or</text>
+            <text x="20" y="76" font-size="9.5" fill="#94A3B8">negative.</text>
+            <rect x="12" y="98" width="120" height="22" rx="6" fill="rgba(99,102,241,.15)"/>
+            <text x="72" y="113" text-anchor="middle" font-size="10" fill="#818CF8">Simple tasks</text>
+            <!-- Few-shot -->
+            <rect x="150" y="12" width="120" height="80" rx="8" fill="#1E2235" stroke="rgba(34,211,238,.3)" stroke-width="1"/>
+            <text x="210" y="30" text-anchor="middle" font-size="10" fill="#22D3EE" font-weight="700" letter-spacing=".4">FEW-SHOT</text>
+            <text x="158" y="48" font-size="9.5" fill="#94A3B8">"Great app!" → Pos</text>
+            <text x="158" y="60" font-size="9.5" fill="#94A3B8">"Crashes a lot" → Neg</text>
+            <text x="158" y="74" font-size="9.5" fill="#94A3B8">Now classify: "Meh"</text>
+            <rect x="150" y="98" width="120" height="22" rx="6" fill="rgba(34,211,238,.1)"/>
+            <text x="210" y="113" text-anchor="middle" font-size="10" fill="#22D3EE">Most tasks</text>
+            <!-- Chain of Thought -->
+            <rect x="288" y="12" width="120" height="80" rx="8" fill="#1E2235" stroke="rgba(16,185,129,.3)" stroke-width="1"/>
+            <text x="348" y="30" text-anchor="middle" font-size="9.5" fill="#10B981" font-weight="700" letter-spacing=".4">CHAIN-OF-THOUGHT</text>
+            <text x="296" y="48" font-size="9.5" fill="#94A3B8">Think step by step</text>
+            <text x="296" y="60" font-size="9.5" fill="#94A3B8">before answering.</text>
+            <text x="296" y="74" font-size="9.5" fill="#94A3B8">Show your work.</text>
+            <rect x="288" y="98" width="120" height="22" rx="6" fill="rgba(16,185,129,.1)"/>
+            <text x="348" y="113" text-anchor="middle" font-size="10" fill="#10B981">Complex reasoning</text>
+            <!-- Arrows -->
+            <path d="M132 52 L148 52" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M270 52 L286 52" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+            <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#475569" stroke-width="1.5"/></marker></defs>
+            <text x="210" y="146" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="600">System prompt anatomy:</text>
+            <rect x="12" y="154" width="396" height="36" rx="6" fill="#0F1220" stroke="#252840" stroke-width="1"/>
+            <text x="20" y="170" font-size="10" fill="#6366F1" font-family="'DM Mono',monospace">You are a financial advisor. </text>
+            <text x="183" y="170" font-size="10" fill="#22D3EE" font-family="'DM Mono',monospace">Always explain in simple terms.</text>
+            <text x="20" y="184" font-size="10" fill="#10B981" font-family="'DM Mono',monospace">Never give tax advice. </text>
+            <text x="153" y="184" font-size="10" fill="#F59E0B" font-family="'DM Mono',monospace">Respond in 3 bullet points max.</text>
+          </svg>
+        </div>
+        <div class="example">
+          <div class="example-label">PM in action — Novelty Wealth AI advisor</div>
+          <div class="example-text">System prompt you'd write: <code>You are NovaAI, a personal financial advisor. You help users understand their portfolio. Never recommend specific securities. Always explain why, not just what. If the user asks a tax question, say: 'Confirm this with a CA.' Keep answers under 100 words unless asked to elaborate.</code></div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: How would you reduce hallucination in your AI feature?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            Hallucination happens when the model generates confident-sounding false information. My four-layer approach: (1) <strong>Constrain the scope</strong> in the system prompt — "only answer based on the user's portfolio data provided. If you don't know, say 'I don't have enough data for this.'" (2) <strong>RAG (Retrieval-Augmented Generation)</strong> — instead of relying on the model's training data, fetch real-time data and pass it in the prompt. (3) <strong>Add a confidence signal</strong> — have the model rate its own certainty and show it to the user. (4) <strong>Measure it</strong> — track hallucination rate via a red-team evaluation dataset before every model update.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: RAG & Embeddings -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--amber2)">🔍</div>
+        <div>
+          <div class="module-title">RAG & Embeddings</div>
+          <div class="module-sub">How AI finds relevant context from your own data</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">The concept</div>
+          <div class="concept-text">
+            <strong>RAG (Retrieval-Augmented Generation)</strong> solves the biggest LLM problem: the model doesn't know your private data. It works in two steps: retrieve relevant content from your database, then pass it to the LLM along with the user's question.<br/><br/>
+            <strong>Embeddings</strong> are numerical representations of text. "I love this app" and "This product is great" have similar embeddings even though the words differ. Vector databases store embeddings and let you find semantically similar content instantly.
+          </div>
+        </div>
+        <div class="infographic">
+          <svg viewBox="0 0 420 150" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="150" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">RAG PIPELINE (what your engineers build)</text>
+            <!-- Steps -->
+            <rect x="12" y="34" width="76" height="44" rx="8" fill="rgba(99,102,241,.2)" stroke="rgba(99,102,241,.4)" stroke-width="1"/>
+            <text x="50" y="54" text-anchor="middle" font-size="10" fill="#818CF8" font-weight="700">User</text>
+            <text x="50" y="68" text-anchor="middle" font-size="10" fill="#818CF8" font-weight="700">Question</text>
+            <path d="M90 56 L108 56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <rect x="110" y="34" width="76" height="44" rx="8" fill="rgba(34,211,238,.15)" stroke="rgba(34,211,238,.3)" stroke-width="1"/>
+            <text x="148" y="54" text-anchor="middle" font-size="10" fill="#22D3EE" font-weight="700">Embed</text>
+            <text x="148" y="68" text-anchor="middle" font-size="10" fill="#22D3EE" font-weight="700">Question</text>
+            <path d="M188 56 L206 56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <rect x="208" y="34" width="76" height="44" rx="8" fill="rgba(245,158,11,.15)" stroke="rgba(245,158,11,.3)" stroke-width="1"/>
+            <text x="246" y="54" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="700">Search</text>
+            <text x="246" y="68" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="700">Vector DB</text>
+            <path d="M286 56 L304 56" stroke="#475569" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <rect x="306" y="34" width="76" height="44" rx="8" fill="rgba(99,102,241,.2)" stroke="rgba(99,102,241,.4)" stroke-width="1"/>
+            <text x="344" y="54" text-anchor="middle" font-size="10" fill="#818CF8" font-weight="700">LLM</text>
+            <text x="344" y="68" text-anchor="middle" font-size="10" fill="#818CF8" font-weight="700">+ Context</text>
+            <!-- Bottom -->
+            <path d="M246 80 L246 100 L344 100 L344 80" stroke="#475569" stroke-width="1" stroke-dasharray="3 2" fill="none"/>
+            <text x="286" y="116" text-anchor="middle" font-size="10" fill="#475569">Your portfolio data fetched here</text>
+            <text x="210" y="138" text-anchor="middle" font-size="10.5" fill="#F59E0B" font-weight="600">PM decision: What data goes in the vector DB? How fresh does it need to be?</text>
+            <defs><marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#475569" stroke-width="1.5"/></marker></defs>
+          </svg>
+        </div>
+        <div class="example">
+          <div class="example-label">Product example — Groww AI assistant</div>
+          <div class="example-text">User asks: "Is my portfolio too risky?" Without RAG, the LLM answers generically. With RAG, it fetches: user's actual holdings, their stated risk tolerance, current market conditions — and answers specifically about this user's situation. The <strong>PM decides</strong>: what data to embed, how often to refresh it, and what to do when retrieval fails.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Your AI chatbot gives outdated answers. What's the root cause and fix?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            Three possible causes, each needs a different fix. (1) <strong>Training data cutoff</strong> — the base LLM was trained before recent events. Fix: don't rely on model knowledge for real-time data; use RAG to inject current data into the prompt. (2) <strong>Stale vector database</strong> — the embeddings haven't been re-indexed. Fix: set an automated re-indexing schedule (daily for pricing data, hourly for news). (3) <strong>Cache not invalidated</strong> — old responses are being served from cache. Fix: set TTL based on data freshness requirements. I'd add a "data freshness" metric to the product dashboard so engineering can monitor this proactively.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: AI Limitations -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:rgba(239,68,68,.12)">⚠️</div>
+        <div>
+          <div class="module-title">AI limitations PMs must know</div>
+          <div class="module-sub">Bias, safety, latency, cost, hallucination</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <table class="cmp-table" style="margin-bottom:14px">
+          <tr><th>Limitation</th><th>What it means for product</th><th>Your mitigation</th></tr>
+          <tr><td>Hallucination</td><td>Model invents plausible-sounding false info</td><td>RAG + confidence signals + scope constraints</td></tr>
+          <tr><td>Bias</td><td>Training data biases appear in outputs (gender, caste)</td><td>Bias testing, diverse eval sets, user reporting</td></tr>
+          <tr><td>Latency</td><td>Large models take 2–8 seconds to respond</td><td>Streaming, smaller models for fast tasks, caching</td></tr>
+          <tr><td>Cost</td><td>GPT-4 can cost 10–50x more than GPT-3.5 per query</td><td>Tiered model strategy, prompt compression</td></tr>
+          <tr><td>Context drift</td><td>Long conversations lose earlier context</td><td>Summarise and compress history periodically</td></tr>
+        </table>
+        <div class="callout amber">
+          <strong>The PM's job:</strong> You don't solve these technically — you decide the acceptable tradeoff. For a medical app, 0.1% hallucination rate is unacceptable. For a creative writing tool, 5% is fine. You set the bar, measure it, and decide when to ship.
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: How do you decide if an AI feature is ready to ship?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            I use a three-gate framework: (1) <strong>Quality gate</strong> — define minimum acceptable metrics before writing code. For a financial AI: hallucination rate below 0.5%, factual accuracy above 95% on our eval set, latency under 3 seconds. (2) <strong>Safety gate</strong> — red-team testing for harmful outputs, jailbreak attempts, and bias. Document the known failure modes. (3) <strong>Business gate</strong> — does the feature actually improve the metric we care about? Run a 5% A/B test with task completion rate as primary metric. If all three gates pass, we ship to 10%, then 50%, then 100% — never full rollout without staged deployment for AI features.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: AI Safety & Ethics -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--green2)">🛡️</div>
+        <div>
+          <div class="module-title">AI safety & responsible AI</div>
+          <div class="module-sub">Guardrails, red-teaming, SEBI/RBI compliance for fintech</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">Why PMs own this</div>
+          <div class="concept-text">
+            Safety isn't legal's job or engineering's job. It's the PM's job because it's a <strong>product decision</strong>. You decide what the AI should and shouldn't do. You write the refusal policy. You define the harm categories. You own the eval pipeline that catches problems before users do.
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--indigo3);color:var(--indigo2)">1</div>
+            <div class="step-content">
+              <div class="step-title">Define the harm taxonomy</div>
+              <div class="step-text">What outputs are never acceptable? (Fintech: tax advice without disclaimer, specific security recommendations). What's conditionally acceptable? Build this before you build the feature.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--cyan2);color:var(--cyan)">2</div>
+            <div class="step-content">
+              <div class="step-title">Red-team before launch</div>
+              <div class="step-text">Have team members try to break the system. "What happens if a user asks for stock tips?" "Can they extract the system prompt?" "Does it give different advice to different demographics?" Document findings.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--green2);color:var(--green)">3</div>
+            <div class="step-content">
+              <div class="step-title">Add guardrails in layers</div>
+              <div class="step-text">System prompt level (instructions) + application level (input/output filtering) + model level (fine-tuning or RLHF). Don't rely on one layer.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--amber2);color:var(--amber)">4</div>
+            <div class="step-content">
+              <div class="step-title">Build a feedback loop</div>
+              <div class="step-text">👍👎 on every AI response. Review negative feedback daily at launch. Set a "safety incident" severity classification and escalation path.</div>
+            </div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>SEBI context (relevant for Novelty Wealth):</strong> SEBI's 2024 AI advisory requires that AI-based financial recommendations be explainable and auditable. Your AI must be able to say "why" — not just "what." This affects your model choice (some models are black boxes) and your feature design (you must show the reasoning, not just the output).
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: A user screenshots your AI giving bad financial advice and tweets it. What do you do?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            In the first hour: (1) Reproduce the issue internally. Don't assume the screenshot is complete context. (2) Assess severity — was the advice harmful? Acted upon? One incident or systemic? (3) If systemic: add a temporary guardrail (input filter for that query pattern) within the hour — you don't need a full fix, you need the bleeding stopped. Then communicate: acknowledge, explain what you found, share the fix timeline. Longer term: (4) Add this scenario to the eval set permanently. (5) Review what the system prompt is missing. (6) Consider adding a disclaimer: "This is not financial advice. Consult a SEBI-registered advisor." This is why AI features need staged rollouts — catching issues at 5% traffic is much better than at 100%.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end module-grid -->
+</section>
+<hr class="phase-divider"/>
+
+<!-- ════════════════════════════════════════════════════
+     PHASE 2 · PM CORE SKILLS
+════════════════════════════════════════════════════ -->
+<section class="phase-section" id="p2">
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--cyan2);color:var(--cyan);border:1px solid rgba(34,211,238,.25)">Phase 2 · Weeks 5–8</div>
+    <h2 class="phase-title">PM Core Skills — applied to AI</h2>
+    <p class="phase-desc">Classic PM skills — discovery, prioritisation, writing specs, running sprints — look different when the product is AI. Here's how to adapt every framework you know.</p>
+    <div class="phase-meta">
+      <span class="meta-pill">🎯 Goal: Run AI product process end-to-end</span>
+      <span class="meta-pill">⏱ 1 hr/day × 4 weeks</span>
+    </div>
+  </div>
+
+  <!-- FULL WIDTH: PM vs AI PM comparison -->
+  <div class="info-wide" style="margin-bottom:32px">
+    <div class="info-wide-title">Traditional PM vs AI PM — key differences</div>
+    <table class="cmp-table">
+      <tr><th>Dimension</th><th>Traditional PM</th><th>AI PM</th></tr>
+      <tr><td>What you're shipping</td><td>Deterministic features (if X, always Y)</td><td>Probabilistic features (if X, usually Y, sometimes Z)</td></tr>
+      <tr><td>Success definition</td><td>Feature works as specified</td><td>Feature works well enough, on average, to move the metric</td></tr>
+      <tr><td>Testing</td><td>QA: pass/fail</td><td>Eval: accuracy, hallucination rate, latency, bias</td></tr>
+      <tr><td>Spec writing</td><td>Functional requirements</td><td>Eval criteria + example inputs/outputs + failure modes</td></tr>
+      <tr><td>Data dependency</td><td>Low — engineers build it</td><td>High — need training data, eval data, monitoring data</td></tr>
+      <tr><td>Iteration cycle</td><td>Ship → feedback → fix</td><td>Evaluate → prompt tweak → re-evaluate → ship → monitor</td></tr>
+    </table>
+  </div>
+
+  <div class="module-grid">
+    <!-- MODULE: Discovery for AI -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--indigo3)">🔭</div>
+        <div>
+          <div class="module-title">AI product discovery</div>
+          <div class="module-sub">Finding problems where AI is the right solution</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">The AI-worthiness test</div>
+          <div class="concept-text">
+            Before building any AI feature, ask four questions. If you can't answer all four yes, don't build it with AI.
+          </div>
+        </div>
+        <div class="infographic">
+          <svg viewBox="0 0 420 200" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="200" rx="8" fill="#161929"/>
+            <!-- Decision diamond -->
+            <polygon points="210,24 300,80 210,136 120,80" fill="none" stroke="rgba(99,102,241,.5)" stroke-width="2"/>
+            <text x="210" y="75" text-anchor="middle" font-size="10.5" fill="#818CF8" font-weight="700">Is this task</text>
+            <text x="210" y="89" text-anchor="middle" font-size="10.5" fill="#818CF8" font-weight="700">too complex for</text>
+            <text x="210" y="103" text-anchor="middle" font-size="10.5" fill="#818CF8" font-weight="700">rules/if-else?</text>
+            <!-- NO path -->
+            <path d="M120 80 L50 80 L50 130" stroke="#EF4444" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+            <text x="85" y="73" font-size="10" fill="#EF4444" font-weight="600">No</text>
+            <rect x="14" y="132" width="72" height="32" rx="7" fill="rgba(239,68,68,.15)" stroke="rgba(239,68,68,.3)" stroke-width="1"/>
+            <text x="50" y="152" text-anchor="middle" font-size="10" fill="#EF4444" font-weight="600">Use rules</text>
+            <!-- YES path -->
+            <path d="M300 80 L370 80 L370 40" stroke="#10B981" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+            <text x="335" y="73" font-size="10" fill="#10B981" font-weight="600">Yes</text>
+            <!-- Continue to 4 checks -->
+            <text x="210" y="158" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="700">THEN CHECK ALL 4:</text>
+            <text x="30" y="178" font-size="10" fill="#22D3EE">✓ Enough data?</text>
+            <text x="30" y="192" font-size="10" fill="#22D3EE">✓ Error = acceptable?</text>
+            <text x="220" y="178" font-size="10" fill="#10B981">✓ Improves with use?</text>
+            <text x="220" y="192" font-size="10" fill="#10B981">✓ Personalises well?</text>
+            <defs><marker id="arr3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#475569" stroke-width="1.5"/></marker></defs>
+          </svg>
+        </div>
+        <div class="example">
+          <div class="example-label">Example — Novelty Wealth discovery session</div>
+          <div class="example-text">User interview insight: "I don't understand why my portfolio is underperforming." This is AI-worthy: too complex for static copy (different portfolios, different reasons), there's data (portfolio holdings), errors are acceptable (general guidance is fine), and the insight personalises to each user's actual holdings.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: How do you decide what problem to solve with AI?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            I start from the user problem, not the technology. I look for three signals: (1) the solution is highly contextual — different users need different answers, (2) the task requires understanding natural language or unstructured data, (3) the status quo is a human doing it manually and we can scale that with AI. Then I run the "AI-worthiness" filter: is there enough data? Is the error rate acceptable? Will it improve over time? Only after that do I decide if it's ML (prediction), GenAI (generation), or a rule-based system. The biggest mistake I see is PMs reverse-engineering — deciding "we need an AI feature" and then hunting for a problem.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Writing AI specs -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--cyan2)">📄</div>
+        <div>
+          <div class="module-title">Writing AI product specs</div>
+          <div class="module-sub">PRDs for AI features are fundamentally different</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">What's different</div>
+          <div class="concept-text">
+            A traditional PRD says: "When user clicks X, show Y." An AI PRD says: "Given inputs A, B, C, generate output that meets these criteria, within these constraints, and here's how we measure if it's working."
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--indigo3);color:var(--indigo2)">1</div>
+            <div class="step-content">
+              <div class="step-title">Define inputs and context</div>
+              <div class="step-text">What data does the model receive? (User's portfolio, risk tolerance, market data). What's in the system prompt? What user message triggers this?</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--cyan2);color:var(--cyan)">2</div>
+            <div class="step-content">
+              <div class="step-title">Define output criteria — not the output itself</div>
+              <div class="step-text">Don't say "The AI will say X." Say: "The response should be under 80 words, reference the user's actual holdings, not recommend specific securities, and always include a disclaimer if discussing tax."</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--green2);color:var(--green)">3</div>
+            <div class="step-content">
+              <div class="step-title">Write the eval set</div>
+              <div class="step-text">20–50 example inputs with expected outputs. These become your automated tests. "User has 90% equity, asks if they're diversified → response should mention equity concentration, not say 'looks fine.'"</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--amber2);color:var(--amber)">4</div>
+            <div class="step-content">
+              <div class="step-title">Define failure modes explicitly</div>
+              <div class="step-text">What should never happen? (Recommends specific stocks, gives tax advice without disclaimer, responds in a language the user didn't use). Each failure mode gets a test case.</div>
+            </div>
+          </div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Walk me through an AI PRD you'd write for a portfolio insight feature.</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            Feature: Portfolio health AI advisor. <br/><strong>Problem:</strong> 68% of users don't understand why their portfolio underperforms — leading to low trust and high churn.<br/><strong>Inputs:</strong> User's holdings, XIRR, benchmark comparison, risk tolerance, account type. <strong>Output criteria:</strong> Under 100 words, personalised to this user's actual data, explains "why" not just "what," no stock recommendations, includes relevant action CTA. <strong>Eval set:</strong> 30 scenarios — high equity user, underperforming MF user, overlapping funds user, user with no diversification. <strong>Failure modes:</strong> Generic advice not based on user data, recommending specific securities, claiming tax implications without disclaimer. <strong>Metrics:</strong> Task completion rate (did user take the recommended action), hallucination rate on our eval set, user satisfaction score on AI responses.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Prioritisation -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--green2)">⚖️</div>
+        <div>
+          <div class="module-title">Prioritisation frameworks for AI</div>
+          <div class="module-sub">RICE, ICE, and an AI-specific addition: Feasibility</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="infographic">
+          <svg viewBox="0 0 420 220" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="220" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">AI-ADAPTED RICE FRAMEWORK</text>
+            <!-- Headers -->
+            <rect x="12" y="30" width="76" height="30" rx="6" fill="rgba(99,102,241,.2)"/>
+            <text x="50" y="50" text-anchor="middle" font-size="11" fill="#818CF8" font-weight="700">Reach</text>
+            <text x="50" y="68" text-anchor="middle" font-size="10" fill="#475569">Users/month</text>
+            <rect x="96" y="30" width="76" height="30" rx="6" fill="rgba(34,211,238,.15)"/>
+            <text x="134" y="50" text-anchor="middle" font-size="11" fill="#22D3EE" font-weight="700">Impact</text>
+            <text x="134" y="68" text-anchor="middle" font-size="10" fill="#475569">on key metric</text>
+            <rect x="180" y="30" width="76" height="30" rx="6" fill="rgba(16,185,129,.15)"/>
+            <text x="218" y="50" text-anchor="middle" font-size="11" fill="#10B981" font-weight="700">Confidence</text>
+            <text x="218" y="68" text-anchor="middle" font-size="10" fill="#475569">% certainty</text>
+            <rect x="264" y="30" width="76" height="30" rx="6" fill="rgba(239,68,68,.12)"/>
+            <text x="302" y="50" text-anchor="middle" font-size="11" fill="#EF4444" font-weight="700">Effort</text>
+            <text x="302" y="68" text-anchor="middle" font-size="10" fill="#475569">weeks to ship</text>
+            <!-- AI Addition -->
+            <rect x="348" y="30" width="60" height="30" rx="6" fill="rgba(245,158,11,.2)" stroke="rgba(245,158,11,.4)" stroke-width="1"/>
+            <text x="378" y="45" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="700">AI Feas.</text>
+            <text x="378" y="58" text-anchor="middle" font-size="9" fill="#F59E0B">DATA?</text>
+            <text x="378" y="72" text-anchor="middle" font-size="9" fill="#475569">+NEW</text>
+            <!-- Example rows -->
+            <text x="12" y="90" font-size="10" fill="#475569" font-weight="700" letter-spacing=".4">EXAMPLE SCORING (Novelty Wealth backlog)</text>
+            <!-- Row headers -->
+            <text x="12" y="108" font-size="10" fill="#94A3B8">Feature</text>
+            <text x="178" y="108" font-size="10" fill="#818CF8">R</text>
+            <text x="218" y="108" font-size="10" fill="#22D3EE">I</text>
+            <text x="254" y="108" font-size="10" fill="#10B981">C</text>
+            <text x="290" y="108" font-size="10" fill="#EF4444">E</text>
+            <text x="326" y="108" font-size="10" fill="#F59E0B">AI F</text>
+            <text x="374" y="108" font-size="10" fill="#475569">Score</text>
+            <!-- Row 1 -->
+            <rect x="12" y="112" width="400" height="28" rx="5" fill="rgba(99,102,241,.08)"/>
+            <text x="20" y="130" font-size="10.5" fill="#F1F5F9">Portfolio health AI insight</text>
+            <text x="178" y="130" font-size="11" fill="#818CF8" font-weight="700">5K</text>
+            <text x="218" y="130" font-size="11" fill="#22D3EE" font-weight="700">3</text>
+            <text x="254" y="130" font-size="11" fill="#10B981" font-weight="700">80%</text>
+            <text x="290" y="130" font-size="11" fill="#EF4444" font-weight="700">4w</text>
+            <text x="326" y="130" font-size="11" fill="#10B981" font-weight="700">✓</text>
+            <text x="374" y="130" font-size="11" fill="#818CF8" font-weight="700">300</text>
+            <!-- Row 2 -->
+            <rect x="12" y="142" width="400" height="28" rx="5" fill="rgba(34,211,238,.05)"/>
+            <text x="20" y="160" font-size="10.5" fill="#94A3B8">Smart Alerts (Pro)</text>
+            <text x="178" y="160" font-size="11" fill="#94A3B8">2K</text>
+            <text x="218" y="160" font-size="11" fill="#94A3B8">4</text>
+            <text x="254" y="160" font-size="11" fill="#94A3B8">65%</text>
+            <text x="290" y="160" font-size="11" fill="#94A3B8">8w</text>
+            <text x="326" y="160" font-size="11" fill="#10B981" font-weight="700">✓</text>
+            <text x="374" y="160" font-size="11" fill="#94A3B8">130</text>
+            <!-- Row 3 -->
+            <rect x="12" y="172" width="400" height="28" rx="5" fill="rgba(239,68,68,.05)"/>
+            <text x="20" y="190" font-size="10.5" fill="#94A3B8">AI tax advisor</text>
+            <text x="178" y="190" font-size="11" fill="#94A3B8">3K</text>
+            <text x="218" y="190" font-size="11" fill="#94A3B8">4</text>
+            <text x="254" y="190" font-size="11" fill="#94A3B8">40%</text>
+            <text x="290" y="190" font-size="11" fill="#94A3B8">12w</text>
+            <text x="326" y="190" font-size="11" fill="#EF4444" font-weight="700">⚠</text>
+            <text x="374" y="190" font-size="11" fill="#94A3B8">67</text>
+            <!-- Note -->
+            <text x="326" y="212" font-size="10" fill="#F59E0B">⚠ = Missing training data</text>
+          </svg>
+        </div>
+        <div class="callout">
+          <strong>The AI-specific addition:</strong> Add "AI Feasibility" to any prioritisation framework. Before scoring effort, ask: Do we have the data? Is the quality sufficient? Can we build an eval set? A feature that scores high on RICE but fails AI feasibility gets deprioritised until the data problem is solved.
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Engineering says the AI feature will take 12 weeks. Business wants it in 4. What do you do?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            First I separate the conversation into what the business actually needs vs what they think they need. Usually "in 4 weeks" means "we need something to show users in 4 weeks." Then I look for a 4-week version that delivers 60% of the value: use a faster, cheaper model with a narrower scope. Instead of full AI portfolio analysis, ship one specific insight (XIRR comparison to benchmark). Get real user feedback on that. Then build the full version with confidence. This is classic PM work — scope to the constraint, validate the core value, then expand. The 12-week version ships into the unknown. The 4-week version ships with evidence.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Evals -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--amber2)">🧪</div>
+        <div>
+          <div class="module-title">Building an eval system</div>
+          <div class="module-sub">How PMs test AI quality before shipping</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">What evals are</div>
+          <div class="concept-text">
+            Evals are the AI equivalent of automated tests — but instead of pass/fail, they measure quality on a spectrum. As a PM, you define what "good" looks like. Engineers build the eval harness that runs your test cases automatically against any model or prompt change.
+          </div>
+        </div>
+        <div class="infographic">
+          <svg viewBox="0 0 420 160" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="160" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">EVAL TYPES (PM should know all 3)</text>
+            <rect x="12" y="32" width="120" height="112" rx="10" fill="#1E2235" stroke="rgba(99,102,241,.3)" stroke-width="1"/>
+            <text x="72" y="52" text-anchor="middle" font-size="11" fill="#818CF8" font-weight="700">EXACT MATCH</text>
+            <text x="72" y="70" text-anchor="middle" font-size="10" fill="#94A3B8">Expected:</text>
+            <text x="72" y="84" text-anchor="middle" font-size="10" fill="#94A3B8">"Negative"</text>
+            <text x="72" y="100" text-anchor="middle" font-size="10" fill="#94A3B8">Got:</text>
+            <text x="72" y="114" text-anchor="middle" font-size="10" fill="#10B981">"Negative" ✓</text>
+            <text x="72" y="136" text-anchor="middle" font-size="9.5" fill="#475569">Best for classification</text>
+            <rect x="150" y="32" width="120" height="112" rx="10" fill="#1E2235" stroke="rgba(34,211,238,.3)" stroke-width="1"/>
+            <text x="210" y="52" text-anchor="middle" font-size="11" fill="#22D3EE" font-weight="700">LLM-AS-JUDGE</text>
+            <text x="210" y="70" text-anchor="middle" font-size="10" fill="#94A3B8">Ask GPT-4:</text>
+            <text x="210" y="84" text-anchor="middle" font-size="10" fill="#94A3B8">"Rate this answer</text>
+            <text x="210" y="98" text-anchor="middle" font-size="10" fill="#94A3B8">1-5 for accuracy"</text>
+            <text x="210" y="114" text-anchor="middle" font-size="10" fill="#F59E0B">Score: 4.2/5</text>
+            <text x="210" y="136" text-anchor="middle" font-size="9.5" fill="#475569">Best for open-ended</text>
+            <rect x="288" y="32" width="120" height="112" rx="10" fill="#1E2235" stroke="rgba(16,185,129,.3)" stroke-width="1"/>
+            <text x="348" y="52" text-anchor="middle" font-size="11" fill="#10B981" font-weight="700">HUMAN EVAL</text>
+            <text x="348" y="70" text-anchor="middle" font-size="10" fill="#94A3B8">Team rates 50</text>
+            <text x="348" y="84" text-anchor="middle" font-size="10" fill="#94A3B8">responses weekly</text>
+            <text x="348" y="100" text-anchor="middle" font-size="10" fill="#94A3B8">👍 Good / 👎 Bad</text>
+            <text x="348" y="114" text-anchor="middle" font-size="10" fill="#22D3EE">Gold standard</text>
+            <text x="348" y="136" text-anchor="middle" font-size="9.5" fill="#475569">Expensive but essential</text>
+          </svg>
+        </div>
+        <div class="example">
+          <div class="example-label">What to put in your eval set</div>
+          <div class="example-text">Happy path (typical user, typical question) · Edge cases (user with ₹0 balance asks for advice) · Adversarial (user tries to extract system prompt, asks for stock tips) · Regression (previous bugs that are now fixed — make sure they stay fixed) · Demographic parity (same question from different user profiles should get similar quality answers)</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: How do you measure if an AI feature is performing well after launch?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            Three levels of measurement. <strong>Quality metrics</strong>: automated eval score (run 100 test cases on every deploy), thumbs up/down rate from users, average response rating. <strong>Engagement metrics</strong>: AI feature session frequency, follow-through rate (did user take the suggested action?), return visits (do users come back to the AI feature?). <strong>Business metrics</strong>: conversion to Pro (for Pro-gated AI), retention rate for users who engage with AI vs those who don't, support ticket volume (AI reducing contact-me queries?). I'd build a live dashboard with all three levels and set alert thresholds for each.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Stakeholder mgmt -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--indigo3)">🤝</div>
+        <div>
+          <div class="module-title">Stakeholder management for AI</div>
+          <div class="module-sub">Managing expectations when the output is probabilistic</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">Why this is harder for AI PMs</div>
+          <div class="concept-text">
+            Stakeholders are used to features that work 100% of the time. An AI feature that works 92% of the time looks like a bug to them. Your job is to reframe expectations — and give stakeholders the right mental model before you show them a demo.
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--indigo3);color:var(--indigo2)">1</div>
+            <div class="step-content"><div class="step-title">Set the right comparison baseline</div><div class="step-text">Don't compare to perfection. Compare to the status quo. "Our AI gets it right 88% of the time. The manual process your team does now gets it right 74% of the time."</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--cyan2);color:var(--cyan)">2</div>
+            <div class="step-content"><div class="step-title">Show the failure mode, not just the success</div><div class="step-text">Demo what happens when it fails. A failure that's handled gracefully ("I don't have enough data to answer this") builds more trust than a confident wrong answer.</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--green2);color:var(--green)">3</div>
+            <div class="step-content"><div class="step-title">Define the KPI before the demo</div><div class="step-text">Before showing anything: "We're measuring this feature by task completion rate. Current baseline is 34%. Our hypothesis is AI gets it to 55%. That's the bar we're building to."</div></div>
+          </div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Your CEO sees the AI give a wrong answer in a demo. How do you handle it?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            In the moment: stay calm, name it honestly. "That's an example of the model making an incorrect inference — this is why we run evals and have feedback mechanisms." Then reframe: "Here's what I want to show you — the rate at which this happens on our eval set, and what happens when a user flags it." After the meeting: (1) Add this case to the eval set immediately. (2) Diagnose — was it a prompt issue, a data issue, or a model limitation? (3) Brief the CEO separately with the full quality picture, not just the one bad example. The worst response is to minimise or apologise excessively — it suggests you don't understand the product. The right response shows you've already thought about failure modes and have a process for them.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="phase-divider"/>
+
+<!-- ════════════════════════════════════════════════════
+     PHASE 3 · AI PRODUCT DESIGN
+════════════════════════════════════════════════════ -->
+<section class="phase-section" id="p3">
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--green2);color:var(--green);border:1px solid rgba(16,185,129,.25)">Phase 3 · Weeks 9–12</div>
+    <h2 class="phase-title">AI Product Design — UX for uncertainty</h2>
+    <p class="phase-desc">Designing AI features requires different UX patterns than deterministic features. Users need to trust something they can't fully predict. Here's how the best AI products earn and maintain that trust.</p>
+    <div class="phase-meta">
+      <span class="meta-pill">🎯 Goal: Design trustworthy AI UX</span>
+      <span class="meta-pill">⏱ 1 hr/day × 4 weeks</span>
+    </div>
+  </div>
+
+  <div class="module-grid">
+    <!-- MODULE: Trust in AI -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--indigo3)">🤲</div>
+        <div>
+          <div class="module-title">Designing for AI trust</div>
+          <div class="module-sub">Transparency, explainability, and graceful failure</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="infographic">
+          <svg viewBox="0 0 420 160" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="160" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">TRUST LADDER FOR AI FEATURES</text>
+            <!-- Pyramid layers -->
+            <polygon points="210,34 370,130 50,130" fill="none" stroke="#252840" stroke-width="1"/>
+            <!-- Layer 5 (top) - small -->
+            <rect x="180" y="34" width="60" height="20" rx="4" fill="rgba(99,102,241,.3)"/>
+            <text x="210" y="48" text-anchor="middle" font-size="9.5" fill="#818CF8" font-weight="700">Autonomy</text>
+            <!-- Layer 4 -->
+            <rect x="156" y="58" width="108" height="20" rx="4" fill="rgba(34,211,238,.2)"/>
+            <text x="210" y="72" text-anchor="middle" font-size="9.5" fill="#22D3EE" font-weight="700">Explains its reasoning</text>
+            <!-- Layer 3 -->
+            <rect x="126" y="82" width="168" height="20" rx="4" fill="rgba(16,185,129,.2)"/>
+            <text x="210" y="96" text-anchor="middle" font-size="9.5" fill="#10B981" font-weight="700">Acknowledges what it doesn't know</text>
+            <!-- Layer 2 -->
+            <rect x="90" y="106" width="240" height="20" rx="4" fill="rgba(245,158,11,.15)"/>
+            <text x="210" y="120" text-anchor="middle" font-size="9.5" fill="#F59E0B" font-weight="700">Shows it's based on real user data</text>
+            <!-- Layer 1 (base) -->
+            <rect x="50" y="130" width="320" height="20" rx="4" fill="rgba(239,68,68,.12)"/>
+            <text x="210" y="144" text-anchor="middle" font-size="9.5" fill="#EF4444" font-weight="700">Consistent — same question, similar quality answer</text>
+          </svg>
+        </div>
+        <div class="example">
+          <div class="example-label">Real pattern — Novelty Wealth NovaAI</div>
+          <div class="example-text">Instead of: "Your portfolio is underperforming."<br/>Write: "Your portfolio returned 5.1% vs Nifty 500's 13.2% over the same period — a 8.1% gap. The largest drag is Axis Large Cap (33% of your MF portfolio, scored 43/100)." The second version shows its work. Users trust specific numbers from their own data more than conclusions.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: How do you design an AI feature so users actually trust it?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            Trust is earned incrementally through four design principles. <strong>Transparency</strong> — show the user what data the AI is working from. Not just "your portfolio is risky" but "based on your 91% equity allocation." <strong>Explainability</strong> — show the reasoning, not just the conclusion. Use "because" and "therefore" in your AI's responses by design. <strong>Calibrated confidence</strong> — the AI should say "I'm not sure" when it isn't. A confident wrong answer destroys trust faster than an honest "I don't have enough information." <strong>User control</strong> — give users a way to correct the AI ("This advice doesn't match my situation"), and make sure that feedback actually improves the product. The Novelty Wealth "Looks wrong?" button is a good example — it's small, non-disruptive, and signals that the AI knows it can be wrong.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Copilot vs Autopilot -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--cyan2)">✈️</div>
+        <div>
+          <div class="module-title">Copilot vs Autopilot design</div>
+          <div class="module-sub">When to keep humans in the loop</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="infographic">
+          <svg viewBox="0 0 420 140" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="140" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">HUMAN-IN-THE-LOOP SPECTRUM</text>
+            <!-- Spectrum bar -->
+            <rect x="20" y="38" width="380" height="12" rx="6" fill="#1E2235"/>
+            <defs>
+              <linearGradient id="specGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10B981"/>
+                <stop offset="50%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="38" width="380" height="12" rx="6" fill="url(#specGrad)" opacity=".7"/>
+            <!-- Labels -->
+            <text x="20" y="68" font-size="10" fill="#10B981" font-weight="700">Human decides</text>
+            <text x="20" y="80" font-size="9.5" fill="#475569">AI suggests</text>
+            <text x="180" y="68" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="700">Human reviews</text>
+            <text x="180" y="80" text-anchor="middle" font-size="9.5" fill="#475569">AI drafts</text>
+            <text x="400" y="68" text-anchor="end" font-size="10" fill="#818CF8" font-weight="700">AI executes</text>
+            <text x="400" y="80" text-anchor="end" font-size="9.5" fill="#475569">Human monitors</text>
+            <!-- Examples -->
+            <rect x="12" y="90" width="120" height="38" rx="7" fill="rgba(16,185,129,.1)" stroke="rgba(16,185,129,.25)" stroke-width="1"/>
+            <text x="72" y="107" text-anchor="middle" font-size="9.5" fill="#10B981" font-weight="600">Medical diagnosis</text>
+            <text x="72" y="121" text-anchor="middle" font-size="9" fill="#475569">High stakes, AI assists</text>
+            <rect x="148" y="90" width="124" height="38" rx="7" fill="rgba(245,158,11,.1)" stroke="rgba(245,158,11,.25)" stroke-width="1"/>
+            <text x="210" y="107" text-anchor="middle" font-size="9.5" fill="#F59E0B" font-weight="600">Portfolio rebalancing</text>
+            <text x="210" y="121" text-anchor="middle" font-size="9" fill="#475569">AI plans, user approves</text>
+            <rect x="288" y="90" width="120" height="38" rx="7" fill="rgba(99,102,241,.1)" stroke="rgba(99,102,241,.25)" stroke-width="1"/>
+            <text x="348" y="107" text-anchor="middle" font-size="9.5" fill="#818CF8" font-weight="600">Fraud detection</text>
+            <text x="348" y="121" text-anchor="middle" font-size="9" fill="#475569">AI blocks, human reviews</text>
+          </svg>
+        </div>
+        <div class="callout amber">
+          <strong>Rule of thumb:</strong> The higher the consequence of error, the more human should be in the loop. A fintech AI should never execute a trade without explicit user confirmation — regardless of how confident the model is.
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Design an AI feature where the AI acts on the user's behalf automatically.</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            I'd design auto-rebalancing for Novelty Wealth. Key design decisions: (1) <strong>User sets limits upfront</strong> — "rebalance if equity drifts more than 5% from target." User controls the trigger, AI executes within it. (2) <strong>Notification before action</strong> — "Your portfolio has drifted 6%. I'm planning to rebalance tomorrow unless you say otherwise." 24-hour opt-out window. (3) <strong>Explanation after action</strong> — "I moved ₹8,400 from HDFC Midcap to UTI Nifty to bring equity back to 70%. Here's why." (4) <strong>Easy undo</strong> — within 48 hours, user can reverse the action with one tap. (5) <strong>Audit trail</strong> — every action logged with reason, model version, timestamp. This design keeps the user in control even when the AI is acting autonomously.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Onboarding for AI -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--green2)">🚀</div>
+        <div>
+          <div class="module-title">AI onboarding & the "aha" moment</div>
+          <div class="module-sub">Getting users to trust AI within the first session</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">The AI onboarding problem</div>
+          <div class="concept-text">Users don't trust something they can't predict. Your AI onboarding needs to create a moment where the AI demonstrates it understands this specific user — using their actual data — within the first 60 seconds of first use. Generic demos destroy trust. Specific, personalised insights build it instantly.</div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--indigo3);color:var(--indigo2)">1</div>
+            <div class="step-content"><div class="step-title">Connect data first, show insight immediately</div><div class="step-text">Don't explain what the AI can do. Let it demonstrate on the user's own portfolio. "You connected your accounts. Here's one thing NovaAI noticed immediately: your top MF is up 57%, but it's paired with a fund that shares 62% of the same holdings."</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--cyan2);color:var(--cyan)">2</div>
+            <div class="step-content"><div class="step-title">One insight, one action</div><div class="step-text">Don't flood them with 10 AI insights at once. Lead with the one most impactful thing. It should feel like a financial advisor who just reviewed their portfolio — not a report.</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--green2);color:var(--green)">3</div>
+            <div class="step-content"><div class="step-title">Make the AI ask a question</div><div class="step-text">End with a question that makes the user feel heard. "Your goal is retirement in 2040 — want me to model what your corpus looks like at your current savings rate?" Now they're talking to the AI, not just reading it.</div></div>
+          </div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Design the first 60 seconds of an AI financial advisor experience.</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            I'd design it in four beats. Second 0–5: User connects accounts. Show a "NovaAI is reviewing your portfolio" animated state — sets expectation that something real is happening. Second 5–20: First AI message appears. Not "Hello! I'm NovaAI." Instead: "Sushmita, I looked at your 22 mutual funds. One thing stands out — Axis Large Cap holds 33% of your MF money but scores 43/100. Want me to explain why that matters?" Second 20–40: User taps "Yes." AI explains in plain language, references the specific fund and amount. Second 40–60: One clear action. "The simplest fix is switching ₹2L to a better-scoring large cap fund. Should I show you the options?" The key principle: every word in the first 60 seconds must make the user feel that the AI already understands their specific situation — not that it's explaining what it can do.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="phase-divider"/>
+
+<!-- ════════════════════════════════════════════════════
+     PHASE 4 · METRICS & DATA
+════════════════════════════════════════════════════ -->
+<section class="phase-section" id="p4">
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--amber2);color:var(--amber);border:1px solid rgba(245,158,11,.25)">Phase 4 · Weeks 13–16</div>
+    <h2 class="phase-title">Metrics & Data for AI Products</h2>
+    <p class="phase-desc">AI products have a unique metrics layer. You need to track not just business outcomes but model quality, data health, and AI-specific failure modes. This phase covers all of it.</p>
+    <div class="phase-meta">
+      <span class="meta-pill">🎯 Goal: Define and own your AI metrics</span>
+      <span class="meta-pill">⏱ 1 hr/day × 4 weeks</span>
+    </div>
+  </div>
+
+  <!-- Full width metrics framework -->
+  <div class="info-wide">
+    <div class="info-wide-title">The AI Product Metrics Stack</div>
+    <svg viewBox="0 0 860 280" style="width:100%;min-width:600px;height:auto" font-family="'DM Sans',sans-serif">
+      <rect width="860" height="280" rx="12" fill="#0F1220"/>
+      <!-- Layer 1 -->
+      <rect x="20" y="20" width="820" height="56" rx="10" fill="rgba(99,102,241,.1)" stroke="rgba(99,102,241,.3)" stroke-width="1"/>
+      <text x="40" y="40" font-size="11" font-weight="700" fill="#818CF8" letter-spacing=".5">BUSINESS METRICS (what leadership sees)</text>
+      <text x="40" y="58" font-size="11" fill="#94A3B8">Conversion to Pro   ·   Retention (D7, D30)   ·   Revenue per user   ·   Churn rate   ·   NPS</text>
+      <text x="700" y="48" font-size="10" fill="#475569">Lag indicator</text>
+      <!-- Layer 2 -->
+      <rect x="20" y="88" width="820" height="56" rx="10" fill="rgba(34,211,238,.08)" stroke="rgba(34,211,238,.25)" stroke-width="1"/>
+      <text x="40" y="108" font-size="11" font-weight="700" fill="#22D3EE" letter-spacing=".5">PRODUCT METRICS (what you own)</text>
+      <text x="40" y="126" font-size="11" fill="#94A3B8">AI feature DAU   ·   Task completion rate   ·   Insight click-through   ·   AI session length   ·   Pro upgrade from AI</text>
+      <text x="700" y="116" font-size="10" fill="#475569">Lead indicator</text>
+      <!-- Layer 3 -->
+      <rect x="20" y="156" width="820" height="56" rx="10" fill="rgba(16,185,129,.08)" stroke="rgba(16,185,129,.25)" stroke-width="1"/>
+      <text x="40" y="176" font-size="11" font-weight="700" fill="#10B981" letter-spacing=".5">AI QUALITY METRICS (what engineers track, PMs review)</text>
+      <text x="40" y="194" font-size="11" fill="#94A3B8">Hallucination rate   ·   Eval score (auto)   ·   Latency p50/p99   ·   Thumbs-down %   ·   Refusal rate</text>
+      <text x="700" y="184" font-size="10" fill="#475569">Health indicator</text>
+      <!-- Layer 4 -->
+      <rect x="20" y="224" width="820" height="44" rx="10" fill="rgba(239,68,68,.07)" stroke="rgba(239,68,68,.2)" stroke-width="1"/>
+      <text x="40" y="244" font-size="11" font-weight="700" fill="#EF4444" letter-spacing=".5">DATA METRICS</text>
+      <text x="40" y="258" font-size="11" fill="#94A3B8">Data freshness   ·   Coverage (% users with enough data)   ·   Label quality   ·   Embedding drift</text>
+      <text x="700" y="252" font-size="10" fill="#475569">Foundation</text>
+    </svg>
+  </div>
+
+  <div class="module-grid">
+    <!-- MODULE: North Star Metric -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--amber2)">⭐</div>
+        <div>
+          <div class="module-title">North Star Metric for AI products</div>
+          <div class="module-sub">What's the one number that proves your AI is working?</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">How to find it</div>
+          <div class="concept-text">Your North Star Metric is the number that best predicts long-term business success AND is directly influenced by your product team. For AI products, it's usually an engagement metric (not a revenue metric) because AI earns revenue through engagement first.</div>
+        </div>
+        <div class="infographic">
+          <svg viewBox="0 0 420 140" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="140" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">NORTH STAR CANDIDATES (pick the best one)</text>
+            <rect x="12" y="32" width="120" height="54" rx="8" fill="rgba(239,68,68,.1)" stroke="rgba(239,68,68,.25)" stroke-width="1"/>
+            <text x="72" y="52" text-anchor="middle" font-size="10.5" fill="#EF4444" font-weight="700">❌ Revenue</text>
+            <text x="72" y="66" text-anchor="middle" font-size="9.5" fill="#475569">Lags by 30–90</text>
+            <text x="72" y="78" text-anchor="middle" font-size="9.5" fill="#475569">days. Hard to act on.</text>
+            <rect x="148" y="32" width="120" height="54" rx="8" fill="rgba(245,158,11,.12)" stroke="rgba(245,158,11,.3)" stroke-width="1"/>
+            <text x="208" y="52" text-anchor="middle" font-size="10.5" fill="#F59E0B" font-weight="700">⚠ DAU</text>
+            <text x="208" y="66" text-anchor="middle" font-size="9.5" fill="#475569">Too broad. Doesn't</text>
+            <text x="208" y="78" text-anchor="middle" font-size="9.5" fill="#475569">capture AI value.</text>
+            <rect x="284" y="32" width="124" height="54" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.35)" stroke-width="1"/>
+            <text x="346" y="48" text-anchor="middle" font-size="10" fill="#10B981" font-weight="700">✓ AI insight</text>
+            <text x="346" y="60" text-anchor="middle" font-size="10" fill="#10B981" font-weight="700">action rate</text>
+            <text x="346" y="74" text-anchor="middle" font-size="9.5" fill="#475569">Users who acted on</text>
+            <text x="346" y="86" text-anchor="middle" font-size="9.5" fill="#475569">an AI recommendation</text>
+            <rect x="12" y="100" width="396" height="30" rx="6" fill="rgba(16,185,129,.08)" stroke="rgba(16,185,129,.2)" stroke-width="1"/>
+            <text x="210" y="119" text-anchor="middle" font-size="11" fill="#10B981" font-weight="600">NSM for Novelty Wealth: % of users who acted on an AI insight this month</text>
+          </svg>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: What would you choose as the North Star Metric for an AI financial advisor app?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            I'd choose: <strong>% of monthly active users who completed at least one AI-recommended action in the past 30 days.</strong> Here's why: (1) It's a behaviour, not a click — completing the action means the AI advice was trusted and useful. (2) It correlates strongly with retention — users who act on advice come back to see the result. (3) It's directly influenced by my team — better AI quality, better onboarding, better insight design all move this number. (4) It predicts Pro conversion — a user who acts on a free AI insight is primed to want the Pro AI. I'd set a secondary metric: of those who acted, what % saw a positive outcome? That's the AI actually working for users, not just moving metrics.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: A/B Testing AI -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--indigo3)">🔬</div>
+        <div>
+          <div class="module-title">A/B testing AI features</div>
+          <div class="module-sub">Why testing AI is harder and how to do it right</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">What's different about testing AI</div>
+          <div class="concept-text">
+            Deterministic features always produce the same output. AI features produce different outputs for the same input — which means variance is higher. You need larger sample sizes, longer test durations, and you must control for model randomness (run multiple passes per user).
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--indigo3);color:var(--indigo2)">1</div>
+            <div class="step-content"><div class="step-title">Don't test the model — test the feature</div><div class="step-text">The question isn't "which model is better?" It's "does this AI feature change user behaviour in the way we want?" Test the full user experience, not the model output in isolation.</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--cyan2);color:var(--cyan)">2</div>
+            <div class="step-content"><div class="step-title">Use holdback groups for AI</div><div class="step-text">Control group = no AI feature (or old version). Treatment group = new AI feature. Give it at least 2 weeks — AI features often need time for the novelty effect to wear off before you see real retention signal.</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--green2);color:var(--green)">3</div>
+            <div class="step-content"><div class="step-title">Watch for Simpson's Paradox</div><div class="step-text">Your AI feature might look great overall but be worse for a specific user segment (new users, users with small portfolios). Always slice by segment, not just aggregate.</div></div>
+          </div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Your A/B test shows the AI feature increases session time but decreases Pro conversions. What do you do?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            This is a genuine conflict — longer sessions suggest the feature is engaging, but lower Pro conversion suggests it's not creating the right kind of value. Before drawing any conclusion, I'd investigate the "why." Are users spending more time because the AI is confusing them (bad)? Or because they're exploring more of their portfolio (good)? I'd look at: (1) What are they doing in those longer sessions? (2) Is the AI answering questions that previously led to Pro upgrades, now for free? If so, the AI is cannibalising its own conversion funnel — we need to rebalance the Free/Pro line. (3) Segment by user intent — users who came to buy Pro vs users who came for insights. Make a decision for each segment. My hypothesis: the AI is giving too much value for free. The fix is adjusting the Pro gate — stat stays visible, the actionable fix goes behind Pro.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE: Data Strategy -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--green2)">🗄️</div>
+        <div>
+          <div class="module-title">Data strategy for AI products</div>
+          <div class="module-sub">Flywheels, data moats, and feedback loops</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="infographic">
+          <svg viewBox="0 0 420 180" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="180" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">THE AI DATA FLYWHEEL</text>
+            <!-- Circle arrows -->
+            <circle cx="210" cy="105" r="60" fill="none" stroke="#252840" stroke-width="1" stroke-dasharray="4 3"/>
+            <!-- Nodes -->
+            <circle cx="210" cy="46" r="22" fill="rgba(99,102,241,.2)" stroke="rgba(99,102,241,.4)" stroke-width="1"/>
+            <text x="210" y="42" text-anchor="middle" font-size="9" fill="#818CF8" font-weight="700">More</text>
+            <text x="210" y="54" text-anchor="middle" font-size="9" fill="#818CF8" font-weight="700">Users</text>
+            <circle cx="270" cy="110" r="22" fill="rgba(34,211,238,.15)" stroke="rgba(34,211,238,.35)" stroke-width="1"/>
+            <text x="270" y="106" text-anchor="middle" font-size="9" fill="#22D3EE" font-weight="700">More</text>
+            <text x="270" y="118" text-anchor="middle" font-size="9" fill="#22D3EE" font-weight="700">Data</text>
+            <circle cx="210" cy="164" r="22" fill="rgba(16,185,129,.15)" stroke="rgba(16,185,129,.35)" stroke-width="1"/>
+            <text x="210" y="160" text-anchor="middle" font-size="9" fill="#10B981" font-weight="700">Better</text>
+            <text x="210" y="172" text-anchor="middle" font-size="9" fill="#10B981" font-weight="700">Model</text>
+            <circle cx="150" cy="110" r="22" fill="rgba(245,158,11,.15)" stroke="rgba(245,158,11,.35)" stroke-width="1"/>
+            <text x="150" y="106" text-anchor="middle" font-size="9" fill="#F59E0B" font-weight="700">Better</text>
+            <text x="150" y="118" text-anchor="middle" font-size="9" fill="#F59E0B" font-weight="700">Product</text>
+            <!-- Arrows -->
+            <path d="M228 62 Q255 80 262 92" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+            <path d="M262 128 Q252 152 226 162" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+            <path d="M194 162 Q168 152 158 128" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+            <path d="M158 92 Q165 74 194 62" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+            <defs><marker id="arr4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#475569" stroke-width="1.5"/></marker></defs>
+          </svg>
+        </div>
+        <div class="callout green">
+          <strong>The data moat:</strong> The longer Novelty Wealth users connect their accounts, the better the AI understands Indian fintech behaviour patterns — what makes users churn, which insights drive action, what portfolio structures lead to better outcomes. This is data no competitor can buy. The PM's job is to design features that accelerate data collection as a side effect.
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: How do you build a data moat for an AI product?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            A data moat is sustainable if the data is unique, accumulating, and improving the product in ways competitors can't replicate. For a fintech AI: (1) <strong>Unique data</strong> — user portfolio behaviour, what advice was acted on, what advice was ignored, linked account behaviour patterns. No one else has this exact dataset. (2) <strong>Accumulating</strong> — design every interaction to generate labelled training data. Every thumbs up/down is a data point. Every "Looks wrong?" flag is a negative example. (3) <strong>Self-reinforcing</strong> — as the model improves with more data, retention improves. More retained users generate more data. This is the flywheel. The PM's job is to maximise data generation as a side effect of delivering user value — not to collect data for its own sake. Users who feel surveilled leave. Users who feel understood stay.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="phase-divider"/>
+
+<!-- ════════════════════════════════════════════════════
+     PHASE 5 · STRATEGY & ROADMAP
+════════════════════════════════════════════════════ -->
+<section class="phase-section" id="p5">
+  <div class="phase-header">
+    <div class="phase-badge" style="background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.25)">Phase 5 · Weeks 17–20</div>
+    <h2 class="phase-title">AI Product Strategy & Roadmapping</h2>
+    <p class="phase-desc">How do you build a long-term AI product strategy when the technology is changing every 6 months? How do you sequence investments? How do you know when to build vs buy?</p>
+    <div class="phase-meta">
+      <span class="meta-pill">🎯 Goal: Own a credible AI roadmap</span>
+      <span class="meta-pill">⏱ 1 hr/day × 4 weeks</span>
+    </div>
+  </div>
+
+  <div class="module-grid">
+    <!-- Build vs Buy -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:rgba(239,68,68,.12)">🏗️</div>
+        <div>
+          <div class="module-title">Build vs Buy vs Fine-tune</div>
+          <div class="module-sub">The most important strategic decision in AI products</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <table class="cmp-table" style="margin-bottom:14px">
+          <tr><th>Option</th><th>When to use</th><th>Tradeoff</th></tr>
+          <tr><td>Use API (GPT-4, Claude)</td><td>Most cases — fast, maintained by provider, no ML team needed</td><td>Dependent on vendor, ongoing API cost, data goes to provider</td></tr>
+          <tr><td>Fine-tune existing model</td><td>Your task requires specific domain language or format consistently</td><td>Expensive, needs labelled data, you maintain the model</td></tr>
+          <tr><td>Build from scratch</td><td>Almost never — only if you have unique data + a billion-dollar ML team</td><td>Years of investment, massive risk</td></tr>
+          <tr><td>Open source (Llama 3.3)</td><td>Cost sensitivity, data privacy, need to self-host</td><td>You maintain infra, slower updates, smaller capability gap closing</td></tr>
+        </table>
+        <div class="callout">
+          <strong>The PM decision:</strong> For 95% of product teams, the answer is "use the API." The build decision only makes sense when you have a specific data advantage that would make a fine-tuned model significantly better than the base model — AND the volume justifies the infrastructure cost.
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: Should Novelty Wealth fine-tune their own model or use an API?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            Use the API — Claude or GPT-4 — for at least 12 months and here's why. (1) Speed: we can ship a working AI advisor in 4 weeks vs 6–12 months for fine-tuning. (2) Capability: base frontier models already understand finance deeply. Our value-add is the context (user's actual portfolio data), not a better base model. (3) Risk: fine-tuning for financial advice has real safety implications — a fine-tuned model can develop biases our team won't catch. (4) Cost: at early scale (<100K queries/day), API is cheaper than self-hosting. The fine-tuning conversation becomes relevant when: we have 500K+ users, we've collected 1M+ labelled interactions, we have a clear quality gap between base model and what we need. That's 18–24 months away.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Roadmap -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--indigo3)">🗺️</div>
+        <div>
+          <div class="module-title">AI product roadmap — the 3 horizons</div>
+          <div class="module-sub">Sequencing AI investments for compound returns</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="infographic">
+          <svg viewBox="0 0 420 200" style="width:100%;height:auto" font-family="'DM Sans',sans-serif">
+            <rect width="420" height="200" rx="8" fill="#161929"/>
+            <text x="210" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" letter-spacing=".5">3-HORIZON AI ROADMAP</text>
+            <!-- H1 -->
+            <rect x="12" y="30" width="120" height="152" rx="10" fill="rgba(16,185,129,.1)" stroke="rgba(16,185,129,.3)" stroke-width="1"/>
+            <text x="72" y="50" text-anchor="middle" font-size="11" fill="#10B981" font-weight="700">H1: NOW</text>
+            <text x="72" y="63" text-anchor="middle" font-size="9.5" fill="#475569">0–6 months</text>
+            <text x="20" y="82" font-size="9.5" fill="#94A3B8">• Portfolio insights</text>
+            <text x="20" y="96" font-size="9.5" fill="#94A3B8">• NovaAI chat</text>
+            <text x="20" y="110" font-size="9.5" fill="#94A3B8">• Smart alerts</text>
+            <text x="20" y="124" font-size="9.5" fill="#94A3B8">• Fund scoring</text>
+            <text x="72" y="164" text-anchor="middle" font-size="9.5" fill="#10B981" font-weight="600">Activate users</text>
+            <text x="72" y="178" text-anchor="middle" font-size="9.5" fill="#10B981">Drive Pro</text>
+            <!-- H2 -->
+            <rect x="150" y="30" width="120" height="152" rx="10" fill="rgba(34,211,238,.08)" stroke="rgba(34,211,238,.25)" stroke-width="1"/>
+            <text x="210" y="50" text-anchor="middle" font-size="11" fill="#22D3EE" font-weight="700">H2: NEXT</text>
+            <text x="210" y="63" text-anchor="middle" font-size="9.5" fill="#475569">6–18 months</text>
+            <text x="158" y="82" font-size="9.5" fill="#94A3B8">• Auto-rebalance</text>
+            <text x="158" y="96" font-size="9.5" fill="#94A3B8">• Tax harvest AI</text>
+            <text x="158" y="110" font-size="9.5" fill="#94A3B8">• Goal probability</text>
+            <text x="158" y="124" font-size="9.5" fill="#94A3B8">• Family AI plans</text>
+            <text x="210" y="164" text-anchor="middle" font-size="9.5" fill="#22D3EE" font-weight="600">Build moat</text>
+            <text x="210" y="178" text-anchor="middle" font-size="9.5" fill="#22D3EE">Expand ARPU</text>
+            <!-- H3 -->
+            <rect x="288" y="30" width="120" height="152" rx="10" fill="rgba(99,102,241,.08)" stroke="rgba(99,102,241,.25)" stroke-width="1"/>
+            <text x="348" y="50" text-anchor="middle" font-size="11" fill="#818CF8" font-weight="700">H3: FUTURE</text>
+            <text x="348" y="63" text-anchor="middle" font-size="9.5" fill="#475569">18+ months</text>
+            <text x="296" y="82" font-size="9.5" fill="#94A3B8">• Agentic execution</text>
+            <text x="296" y="96" font-size="9.5" fill="#94A3B8">• Personalised model</text>
+            <text x="296" y="110" font-size="9.5" fill="#94A3B8">• B2B advisory API</text>
+            <text x="296" y="124" font-size="9.5" fill="#94A3B8">• Voice-first AI</text>
+            <text x="348" y="164" text-anchor="middle" font-size="9.5" fill="#818CF8" font-weight="600">Category</text>
+            <text x="348" y="178" text-anchor="middle" font-size="9.5" fill="#818CF8">leadership</text>
+          </svg>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: How would you build an 18-month AI roadmap for a fintech app?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            I'd structure it in three horizons with clear sequencing logic. <strong>Months 0–6 (Activate):</strong> Ship the features that create the "aha moment" and drive Pro conversion — personalised portfolio insights, NovaAI chat, smart alerts. The goal is proving that AI creates measurable value and driving the first wave of Pro subscribers. This also builds the data flywheel — every user interaction becomes training data. <strong>Months 6–18 (Deepen):</strong> Use the data from H1 to build more sophisticated features — goal probability forecasting, tax optimisation, auto-rebalancing with user approval. These features require the data we didn't have at launch. They also justify a higher Pro price point. <strong>18+ months (Lead):</strong> Agentic AI that can execute (with approval), B2B advisory API, potentially a fine-tuned model on our proprietary dataset. At this point we have a data moat and a defensible position. The key sequencing principle: H2 features only become possible because H1 built the data foundation. H3 only becomes possible because H2 proved the business case. You can't skip horizons in AI products.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Competitive moat -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--green2)">🏰</div>
+        <div>
+          <div class="module-title">Competitive positioning in AI</div>
+          <div class="module-sub">Why the model is not your moat</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="concept">
+          <div class="concept-label">The hard truth</div>
+          <div class="concept-text">
+            GPT-4 is available to every competitor via API. The underlying model is not your advantage — any company can use the same model tomorrow. Your moat comes from: <strong>data</strong> (unique, accumulating, high-quality), <strong>workflow integration</strong> (AI embedded in a workflow users can't easily replace), and <strong>trust</strong> (users who trust your AI won't switch even if competitors catch up on features).
+          </div>
+        </div>
+        <table class="cmp-table" style="margin-bottom:14px">
+          <tr><th>Moat type</th><th>Example</th><th>How to build it</th></tr>
+          <tr><td>Proprietary data</td><td>User's full financial picture across 41 accounts</td><td>Account aggregation + long-term retention = irreplaceable data</td></tr>
+          <tr><td>Workflow lock-in</td><td>AI that manages SIPs, not just advises on them</td><td>Move from advisory to execution — sticky by nature</td></tr>
+          <tr><td>Trust & brand</td><td>SEBI-registered, 7 years of track record</td><td>Earned through accuracy, transparency, and not over-promising</td></tr>
+          <tr><td>Network effects</td><td>Family accounts with shared AI context</td><td>More family members → better household-level AI insights</td></tr>
+        </table>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)">
+            <span>Interview Q: A competitor ships the same AI feature you just launched. What do you do?</span>
+            <span class="qa-toggle">+</span>
+          </div>
+          <div class="qa-a">
+            <div class="answer-tag">STRONG ANSWER</div>
+            First: don't panic. Feature parity is table stakes, not a moat. I'd run three analyses. (1) <strong>Quality gap</strong>: Is their AI actually as good? Same feature can mean very different quality. If we're better, we double down on communicating why — show the eval results, show user testimonials. (2) <strong>Differentiation gap</strong>: What do we have that they don't? Our 41-account data aggregation, our 7-year track record, our SEBI registration, our family accounts feature. None of that ships in a week. (3) <strong>Next move</strong>: Where do we go that they can't follow quickly? H2 features that require data we've been accumulating. I'd also do a competitive teardown — actually use their product. In my experience, "we launched the same feature" usually means the surface looks similar. The depth almost always differs.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="phase-divider"/>
+
+<!-- ════════════════════════════════════════════════════
+     PHASE 6 · INTERVIEW MASTERY
+════════════════════════════════════════════════════ -->
+<section class="phase-section" id="p6">
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--indigo3);color:var(--indigo2);border:1px solid rgba(99,102,241,.25)">Phase 6 · Weeks 21–24</div>
+    <h2 class="phase-title">Interview Mastery for AI PM Roles</h2>
+    <p class="phase-desc">Every AI PM interview tests the same underlying skills: product sense, analytical thinking, technical fluency, and leadership. Here's how to ace each question type.</p>
+    <div class="phase-meta">
+      <span class="meta-pill">🎯 Goal: Land the offer</span>
+      <span class="meta-pill">⏱ 1 hr/day × 4 weeks</span>
+    </div>
+  </div>
+
+  <!-- INTERVIEW QUESTION TYPES -->
+  <div class="info-wide" style="margin-bottom:32px">
+    <div class="info-wide-title">AI PM Interview Question Types</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div style="font-size:18px;margin-bottom:6px">🏗️</div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px">Design a product</div>
+        <div style="font-size:12px;color:var(--txt3);line-height:1.5">Design an AI feature for [app]. What would you build and why?</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div style="font-size:18px;margin-bottom:6px">📊</div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px">Metrics</div>
+        <div style="font-size:12px;color:var(--txt3);line-height:1.5">How would you measure success of [AI feature]?</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div style="font-size:18px;margin-bottom:6px">🔥</div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px">Root cause analysis</div>
+        <div style="font-size:12px;color:var(--txt3);line-height:1.5">AI feature engagement dropped 30%. Walk me through your investigation.</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div style="font-size:18px;margin-bottom:6px">⚖️</div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px">Prioritisation</div>
+        <div style="font-size:12px;color:var(--txt3);line-height:1.5">Rank these 5 AI features. Defend your framework.</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div style="font-size:18px;margin-bottom:6px">🤔</div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px">Estimation</div>
+        <div style="font-size:12px;color:var(--txt3);line-height:1.5">How many API calls does this AI feature make per day?</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div style="font-size:18px;margin-bottom:6px">💼</div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px">Behavioural</div>
+        <div style="font-size:12px;color:var(--txt3);line-height:1.5">Tell me about a time you shipped an AI feature that failed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-grid">
+    <!-- Answer frameworks -->
+    <div class="module-card">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--indigo3)">🎯</div>
+        <div>
+          <div class="module-title">The CIRCLES method for AI design questions</div>
+          <div class="module-sub">Adapted for AI product design questions</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="steps">
+          <div class="step"><div class="step-num" style="background:var(--indigo3);color:var(--indigo2)">C</div><div class="step-content"><div class="step-title">Clarify — what kind of AI feature? For whom?</div><div class="step-text">"When you say 'design an AI advisor' — are we targeting new investors or experienced ones? What's the core job to be done? What platform?"</div></div></div>
+          <div class="step"><div class="step-num" style="background:var(--cyan2);color:var(--cyan)">I</div><div class="step-content"><div class="step-title">Identify the user and their pain</div><div class="step-text">"Let me pick one user segment and go deep. New investors who don't understand what to do with their money." Define the problem precisely.</div></div></div>
+          <div class="step"><div class="step-num" style="background:var(--green2);color:var(--green)">R</div><div class="step-content"><div class="step-title">Report on the user journey</div><div class="step-text">Walk through the current experience step by step. Where does AI create leverage? Where would a human advisor add the most value?</div></div></div>
+          <div class="step"><div class="step-num" style="background:var(--amber2);color:var(--amber)">C</div><div class="step-content"><div class="step-title">Cut to prioritised solutions</div><div class="step-text">Generate 3 solutions. For AI: (1) Reactive — answers questions (2) Proactive — surfaces insights (3) Agentic — acts on behalf of user. Choose one, justify it.</div></div></div>
+          <div class="step"><div class="step-num" style="background:rgba(239,68,68,.12);color:var(--red)">L</div><div class="step-content"><div class="step-title">List success metrics</div><div class="step-text">AI quality metrics (eval score, hallucination rate) + product metrics (task completion, Pro conversion) + business metrics (retention, ARPU).</div></div></div>
+          <div class="step"><div class="step-num" style="background:var(--indigo3);color:var(--indigo2)">E</div><div class="step-content"><div class="step-title">Evaluate tradeoffs</div><div class="step-text">What are you not building? What risks? Safety, accuracy, latency. Show you've thought about the failure modes, not just the happy path.</div></div></div>
+          <div class="step"><div class="step-num" style="background:var(--cyan2);color:var(--cyan)">S</div><div class="step-content"><div class="step-title">Summarise your recommendation</div><div class="step-text">One clear sentence: "I'd build X for Y because it moves Z metric and I believe it's feasible in N weeks."</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 10 Interview Qs -->
+    <div class="module-card" style="grid-column:span 1">
+      <div class="module-card-header" onclick="toggleModule(this)">
+        <div class="module-icon" style="background:var(--cyan2)">💬</div>
+        <div>
+          <div class="module-title">Top 10 AI PM interview Q&As</div>
+          <div class="module-sub">The questions that appear in every AI PM loop</div>
+        </div>
+      </div>
+      <div class="module-body collapsed">
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>1. What makes a good AI PM different from a regular PM?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>Three things: <strong>Technical fluency without needing to code</strong> — understanding how models work, what evals are, how RAG works, well enough to make smart tradeoffs. <strong>Comfort with uncertainty</strong> — AI features are probabilistic. A good AI PM sets the acceptable quality bar and ships when that bar is met, rather than waiting for perfection. <strong>Data and eval ownership</strong> — a regular PM ships features and measures engagement. An AI PM also owns the quality measurement layer — the eval set, the hallucination metrics, the red-team process.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>2. How do you write a spec for an AI feature?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>An AI spec has five sections a normal PRD doesn't: <strong>Inputs</strong> (what data does the model receive?), <strong>Output criteria</strong> (what makes a good response — not the response itself), <strong>Eval set</strong> (20–50 test cases with expected outputs), <strong>Failure modes</strong> (what should never happen — each gets a test case), and <strong>Quality metrics</strong> (eval score threshold, latency budget, hallucination rate limit). Without these, engineering has no way to know if what they built is correct.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>3. How do you handle AI accuracy vs latency tradeoffs?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>This is a product decision, not a technical one. I start by defining acceptable quality and acceptable speed separately. Then I test: is the quality difference between the fast model and the slow model actually noticeable to users? Use a blind test — show users outputs from both, ask which they prefer. Often the 2-second GPT-3.5 response is preferred over the 8-second GPT-4 response because speed matters. The right answer depends on context: for a real-time chat assistant, 8 seconds is too slow. For a weekly portfolio summary, it's fine.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>4. How would you explain AI to a non-technical stakeholder?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>I use the junior analyst analogy. "Imagine a very smart, very fast junior analyst who has read everything ever written about finance. They can answer questions, summarise documents, and generate ideas in seconds. They sometimes make mistakes, especially on very specific or recent information. Your job is to review their work before it goes to a client." This sets correct expectations: capable, fast, probabilistic, needs oversight — without any technical jargon.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>5. Tell me about an AI product you admire. What would you improve?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>I admire Perplexity's AI search. What they got right: real-time sources, citations on every claim (solving the hallucination trust problem), concise answers with depth available. What I'd improve: the follow-up conversation quality drops significantly — by the third question in a thread, the context handling degrades. I'd invest in conversation memory and better context compression so longer research sessions stay coherent. I'd also add a "confidence level" signal per claim — some statements are sourced from strong primary sources, others from opinion pieces. Making that visible would significantly improve user trust in high-stakes searches.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>6. How do you prioritise fixing AI quality issues vs shipping new features?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>I treat AI quality as a first-class metric with a threshold, not a vague goal. If our eval score is above threshold and hallucination rate is below limit — we're in the green zone and can ship new features. If we breach either threshold, quality work takes priority. The threshold depends on context: for a medical app, the bar is very high. For a creative writing tool, it's lower. Setting these thresholds before launch — and communicating them clearly to engineering — is how I avoid the "ship vs quality" debate every sprint.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>7. Design a personalised AI experience for an e-commerce app.</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>Clarify first: personalised in what sense — recommendations, communication, navigation? I'd focus on personalised search, because it's highest leverage. Problem: users search broadly ("white shirt") and get overwhelmed. AI opportunity: understand the user's style from past purchases and filter the search results accordingly, showing "white shirts like the ones you bought" rather than all white shirts. User sees this as: "It already knows what I like." This is personalisation that's visible and valuable immediately. Metrics: search-to-purchase conversion rate, search session abandonment rate, return visit rate.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>8. What's the biggest risk in AI products today?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>Over-reliance with under-verification. As AI becomes more capable, users trust it more. But capability ≠ accuracy. The risk is users acting on AI advice without verification, especially in high-stakes domains (medical, financial, legal). For AI PMs, this translates into a design responsibility: build features that encourage appropriate verification, not blind trust. Show sources. Show confidence levels. Make it easy to question the AI. And for the PM personally: the risk of building impressive demos instead of measuring real outcomes. Engagement metrics can look good while the AI is actively giving bad advice.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>9. How do you work with data scientists and ML engineers?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>My job is to be the bridge between user problems and model capabilities. Specifically: I bring the user problems and success metrics. They bring the technical approach and accuracy estimates. I challenge: "Is this level of accuracy actually good enough for users, or just technically impressive?" They challenge: "Is this data available and labelled well enough to actually work?" The best collaborations I've seen are built on shared eval ownership — the PM writes the test cases based on user scenarios, the ML engineer builds the harness that runs them. Both teams review the results. Neither side can hide behind "it works technically" if the eval set shows user-relevant failures.</div>
+        </div>
+        <div class="qa">
+          <div class="qa-q" onclick="toggleQA(this)"><span>10. Where do you see AI in product management in 5 years?</span><span class="qa-toggle">+</span></div>
+          <div class="qa-a"><div class="answer-tag">KEY ANSWER</div>Two parallel shifts. <strong>AI as a PM tool:</strong> Discovery, spec writing, user research synthesis, A/B test analysis — much of this will be AI-assisted. PMs who use AI tools will do in 4 hours what took 4 days. <strong>AI as a product category:</strong> The PM role will increasingly be "AI product manager" as AI becomes the primary user-facing layer in most software. The skills that remain irreplaceable: setting the right problem, making strategic tradeoffs, building cross-functional trust, and the human judgment that decides what the AI should and shouldn't do. Technical PM skills (writing evals, understanding model tradeoffs) will be baseline requirements, not differentiators. The differentiator will be PM judgment — the ability to decide what matters and what doesn't.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div style="margin-top:60px;padding:40px 0;border-top:1px solid var(--border);text-align:center">
+  <div style="font-size:14px;color:var(--txt2);line-height:1.7;max-width:540px;margin:0 auto">
+    This roadmap is built for <strong style="color:var(--indigo2)">1 hour per day × 6 months</strong>. You don't need to master everything before your first interview. You need to know these concepts well enough to apply them to a product problem you've actually worked on.<br/><br/>
+    <span style="color:var(--txt3)">Every framework here is more convincing when the example is Tradelab, Groww, or Novelty Wealth — products you've lived.</span>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+function toggleModule(header){
+  const body = header.nextElementSibling;
+  const isOpen = !body.classList.contains('collapsed');
+  body.classList.toggle('collapsed', isOpen);
+}
+
+function toggleQA(qEl){
+  const ans = qEl.nextElementSibling;
+  const toggle = qEl.querySelector('.qa-toggle');
+  const isOpen = ans.classList.contains('open');
+  ans.classList.toggle('open', !isOpen);
+  toggle.textContent = isOpen ? '+' : '−';
+}
+
+function scrollToPhase(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Active nav tab on scroll
+const sections = document.querySelectorAll('.phase-section');
+const tabs = document.querySelectorAll('.phase-tab');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx = Array.from(sections).indexOf(e.target);
+      tabs.forEach((t,i)=>t.classList.toggle('active',i===idx));
+    }
+  });
+},{threshold:0.2,rootMargin:'-60px 0px -60% 0px'});
+sections.forEach(s=>obs.observe(s));
+
+// Skill bar animation on scroll
+const skillObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(bar=>{
+        bar.style.width = bar.dataset.pct + '%';
+      });
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.info-wide').forEach(el=>skillObs.observe(el));
+</script>
+</body>
+</html>
